@@ -244,3 +244,15 @@ I was first using a blocklist of [400,401, 403 and 404] so other 4xx was slippin
 - **What I learned** for day 34/35 cache is a saved copy of a previous result. before making a request, my code checks, "do I already have this, and is it still fresh enough?" if yes, it uses the saved copy. day 35 code fetches, saves the result, and return it.
 - **One difficulty / How I solved it** The only difficulty was the design of the workflow, solved by getting help from AI
 - **Tomorrows Projects** Review
+
+# Day 36 - Review:
+
+- **Time**  Took 3 hours, 2:34 AM 11/22/2026
+- **What I learned:**
+- **What I solved:**  
+                    *Market type contradicts something I proved:* On Day 32 you showed with typeof that clobTokenIds is a JSON-encoded string. Day 34 declares it as string[], and const page: Market[] = await response.json() is a promise to TypeScript that nothing checks. markets.json therefore stores a string while the type says array. The compiler can't catch this, so the bug would only show up at runtime.
+                    *how I solve it:* handled with RawMarket and Market [see the code in ](./src/week5/day34.ts). Now clobTokenId is a array. 
+                    *Day 31 has the response.ok check commented out:* With a bad key, a 401 body has no .bitcoin, so you'd get a misleading "cannot read properties of undefined" instead of the real status. This is the same habit you built carefully on Days 32 to 34.
+                    *How I solve it:* just undo the comment.
+                    *The cache can break the whole program:*. loadHistory calls JSON.parse on the file with no guard. A half-written or corrupted markets.json throws before any fetch happens, so the cache makes things worse than having no cache. The path is also cwd-relative, which the Week 4 review already flagged.
+                    *How I solve it:*[](./src/week5/day35.ts) loadHistory now skip parsing and return null if JSON file is missing, corrupted and unreadable. one thing to notice day 35 code doesn't recognize timestamp if it's manually modified. 

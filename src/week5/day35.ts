@@ -13,7 +13,13 @@ interface Snapshot {
 
 function loadHistory(): Snapshot | null{
     if(!existsSync(OUTPUT_FILE)) return null;
-    return JSON.parse(readFileSync(OUTPUT_FILE, "utf-8"));
+
+    try {
+        return JSON.parse(readFileSync(OUTPUT_FILE, "utf-8"));    
+    } catch (error) {
+        console.warn(`Cache file unreadable or corrupted, ignoring: ${error}`);
+        return null;
+    }
 }
 
 async function getMarkets(): Promise<Market[]> {

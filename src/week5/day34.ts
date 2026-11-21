@@ -1,4 +1,7 @@
 //Pagination
+
+type RawMarket = Omit<Market, 'clobTokenIds'> & { clobTokenIds: string };
+
 export interface Market {
     question: string;
     id: string;
@@ -10,13 +13,13 @@ const totalRequest = 3;
 
 export const EXPECTED_MARKET_COUNT = limit * totalRequest; //This for day 35 use
 
-async function fetchPage(offset: number): Promise<Market[] | null> {
+async function fetchPage(offset: number): Promise<RawMarket[] | null> {
     const maxRetries = 3;
     for(let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
             const response = await fetch(`https://gamma-api.polymarket.com/markets?closed=false&limit=${limit}&offset=${offset}`)
             if(response.ok) {
-                const page: Market [] = await response.json()
+                const page: RawMarket[] = await response.json()
                 return page;
             }
 
@@ -59,7 +62,7 @@ export async function fetchMarkets(): Promise<Market[]>{
                 question: m.question,
                 id: m.id,
                 slug: m.slug,
-                clobTokenIds: m.clobTokenIds
+                clobTokenIds: JSON.parse(m.clobTokenIds)
                 })))
             console.log(`Fetched ${markets.length} markets for this page at Offset: ${offset}`);
             offset += limit;
@@ -71,7 +74,7 @@ export async function fetchMarkets(): Promise<Market[]>{
     return allMarkets;
 }
 // fetchMarkets().then(markets => {
-//     console.log("Fetched markets:", markets, `Total markets fetched: ${markets.length}`);
+//     console.log(`Fetched markets: ${ Array.isArray(markets[0].clobTokenIds)}, Total markets fetched: ${markets.length}`);
 // }).catch(error => {
 //     console.error("Error in fetchMarkets:", error);
 // }) 
