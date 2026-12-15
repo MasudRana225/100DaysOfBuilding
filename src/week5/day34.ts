@@ -1,12 +1,14 @@
 //Pagination
 
-type RawMarket = Omit<Market, 'clobTokenIds'> & { clobTokenIds: string };
+ export type RawMarket = Omit<Market, 'clobTokenIds'> & { clobTokenIds: string };
 
 export interface Market {
     question: string;
     id: string;
     slug: string;
     clobTokenIds: string[];
+    volumeNum: number | null;
+    liquidityNum: number | null;
 }
 const limit = 5;
 const totalRequest = 3;
@@ -62,8 +64,10 @@ export async function fetchMarkets(): Promise<Market[]>{
                 question: m.question,
                 id: m.id,
                 slug: m.slug,
-                clobTokenIds: JSON.parse(m.clobTokenIds)
-                })))
+                clobTokenIds: JSON.parse(m.clobTokenIds),
+                volumeNum: m.volumeNum,
+                liquidityNum: m.liquidityNum
+            })));
             console.log(`Fetched ${markets.length} markets for this page at Offset: ${offset}`);
             offset += limit;
         } catch (error) {
@@ -74,7 +78,7 @@ export async function fetchMarkets(): Promise<Market[]>{
     return allMarkets;
 }
 // fetchMarkets().then(markets => {
-//     console.log(`Fetched markets: ${ Array.isArray(markets[0].clobTokenIds)}, Total markets fetched: ${markets.length}`);
+//     console.log(` Total markets fetched: ${markets.length}`);
 // }).catch(error => {
 //     console.error("Error in fetchMarkets:", error);
 // }) 

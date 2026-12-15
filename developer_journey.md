@@ -256,3 +256,21 @@ I was first using a blocklist of [400,401, 403 and 404] so other 4xx was slippin
                     *How I solve it:* just undo the comment.
                     *The cache can break the whole program:*. loadHistory calls JSON.parse on the file with no guard. A half-written or corrupted markets.json throws before any fetch happens, so the cache makes things worse than having no cache. The path is also cwd-relative, which the Week 4 review already flagged.
                     *How I solve it:*[](./src/week5/day35.ts) loadHistory now skip parsing and return null if JSON file is missing, corrupted and unreadable. one thing to notice day 35 code doesn't recognize timestamp if it's manually modified. 
+- **Tomorrows Project** block 6 - day 41 to 50.
+
+
+
+
+# Block 5(day 41 to 50 starts from here):
+
+# Day 41 - filters markets:
+[click for the code](./src/block_5/day41.ts);
+
+- **Time** 4:53 PM, 12/15/2026, Took 2 hours.
+- **What I learned** JSON.parse() parse returns any the same way response.json() does, in a comparison like <, JS converts Null to 0, so null < 1000 is true. Object can't use .filter() it is a arrays method.
+- **One difficulty and How I solved** first curiculum wasn't difined properly so initialy I was so confused about what should I use for filtering markets, I tried all kinds of filter for this polymarket API, serverside, client side filtering, filtering by tags, topic, slug, after some  time I decided to use markets.json and add two extra fields volumeNum and liquidityNum, then filters markets.json existing markets with volumeNum, and liquididtyNum threshold. 
+
+- **Note** I was going through some personal problem so I couldn't write any code, But I'm back after 23 days.
+
+- **Tomorrows Project** sort Tokens,
+
