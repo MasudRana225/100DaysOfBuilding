@@ -274,3 +274,23 @@ I was first using a blocklist of [400,401, 403 and 404] so other 4xx was slippin
 
 - **Tomorrows Project** sort Tokens,
 
+# Day 42 - Sort markets:
+[click for the code](./src/block_5/day42.ts);
+
+- **Time** 12/21/2026, Took 2.5 hours. started at 4:00PM and stopped at 6:50PM
+- **What I learned:**
+    - **Comparator Return & Order:** `(a, b) => ...` must return a number; `.sort()` only checks its sign:
+    - **Negative (`< 0`):** `a` comes first (`[a, b]`).
+    - **Positive (`> 0`):** `b` comes first (`[b, a]`).
+    - **Zero (`0`):** Keeps original relative order.
+    - **In-Place Mutation:** `.sort()` modifies the original array directly and returns that exact same array reference (`arr.sort() === arr`). Use `.toSorted()` or `[...arr].sort()` to avoid mutating the original.
+    - **Plain `.sort()` on Numbers:** Without a comparator, elements are converted to strings and compared character-by-character via UTF-16 codes (`[10, 9, 1, 100].sort()` → `[1, 10, 100, 9]`, because `'1'` is code `49` and `'9'` is `57`).
+    - **Where `null` Goes:**
+    - **With `a - b` only:** `null` coerces to `0` (`Number(null) === 0`), so it sorts right where `0` belongs (before positive numbers, after negative numbers).
+    - **Pushing `null` to the end:** Explicitly return `1` when `a === null` and `-1` when `b === null` (put `if (a === b) return 0;` at the top so two `null` values don't swap their relative order).
+
+
+- **One difficulty and How I solved** not much difficulty just spent time on exploring
+
+
+- **Tomorrows Project** PnL calculator

@@ -1,11 +1,15 @@
-// const options = {method: 'GET'};
+// const nums = [1, 2, 3, 4, 5, null, 7, null, ];
 
-// fetch('https://gamma-api.polymarket.com/markets', options)
-//   .then(res => res.json())
-//   .then(res => console.log(res))
-//   .catch(err => console.error(err));
-  
+// const sortedNums = nums.sort((a, b) => {
+//     if (a === null) return 1;
+//     if (b === null) return -1;
+//     console.log(a ,b);
+//     return a - b;
+// });
+// console.log(sortedNums);
 
-const liquidityNum: number = JSON.parse("null");
-console.log(liquidityNum >= 1000);
-console.log(liquidityNum < 1000);
+
+const nums = ["10", "9", "1", "100"]
+
+console.log(nums.sort());
+
